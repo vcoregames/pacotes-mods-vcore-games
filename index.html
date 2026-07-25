@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VCORE GAMES — Comprar Mods</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { neon: "#39FF14", cyber: "#00E5FF", blood: "#FF1744", gold: "#FFD700", dark: "#080A0F", card: "#111620", surface: "#1A1F2E", border: "#252B3A", muted: "#8892A4" },
+          fontFamily: { mono: ['Share Tech Mono', 'monospace'], sans: ['Rajdhani', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    .text-glow { text-shadow: 0 0 12px currentColor, 0 0 24px currentColor; }
+    .card { @apply bg-card border border-border rounded-sm p-5; }
+    .btn-pix { @apply w-full bg-neon text-dark font-bold py-3 rounded-sm text-lg hover:opacity-90 transition-all font-mono tracking-wider; }
+  </style>
+</head>
+<body class="bg-dark text-gray-200 font-sans min-h-screen flex items-center justify-center p-4">
+
+  <div class="max-w-md w-full">
+
+    <!-- CABEÇALHO -->
+    <div class="text-center mb-8">
+      <h1 class="text-5xl font-bold text-neon text-glow tracking-[0.15em] mb-1">VCORE</h1>
+      <p class="text-cyber font-mono tracking-[0.4em] text-sm">GAMES</p>
+      <p class="text-muted text-xs mt-2 font-mono">// MODS GHOST RECON BREAKPOINT</p>
+    </div>
+
+    <!-- ═══ ETAPA 1: SELECIONAR PACOTE ═══ -->
+    <div id="etapaPacote" class="card mb-4">
+      <h2 class="text-xl font-bold text-neon mb-4 font-mono text-center">📦 ESCOLHA SEU PACOTE</h2>
+
+      <!-- PRATA R$ 70 -->
+      <div class="card mb-3 cursor-pointer hover:border-neon transition-all" style="border-color:#C0C0C0;border-width:2px" onclick="selecionarPacote('Pacote Prata', 70, this)" id="pct-prata">
+        <div class="flex justify-between items-center">
+          <div>
+            <span class="font-bold text-lg" style="color:#C0C0C0">🥈 PACOTE PRATA</span>
+            <p class="text-muted text-xs mt-1">Mods essenciais — pronto pra jogar</p>
+          </div>
+          <span class="font-bold text-2xl font-mono" style="color:#C0C0C0">R$ 70</span>
+        </div>
+        <ul class="text-xs text-muted mt-2 space-y-1">
+          <li>▸ Coletes • Armas/Miras • Camisa/Calça • Camuflagens • Capacetes</li>
+        </ul>
+      </div>
+
+      <!-- OURO R$ 100 -->
+      <div class="card mb-3 cursor-pointer hover:border-gold transition-all" style="border-color:#FFD700;border-width:2px" onclick="selecionarPacote('Pacote Ouro', 100, this)" id="pct-ouro">
+        <div class="flex justify-between items-center">
+          <div>
+            <span class="font-bold text-lg" style="color:#FFD700">🥇 PACOTE OURO</span>
+            <p class="text-muted text-xs mt-1">Tudo do Prata + Fest Feminino + Veículos</p>
+          </div>
+          <span class="font-bold text-2xl font-mono" style="color:#FFD700">R$ 100</span>
+        </div>
+        <ul class="text-xs text-muted mt-2 space-y-1">
+          <li>▸ Prata completo + Fest Feminino + Veículos Modificados</li>
+        </ul>
+      </div>
+
+      <!-- DIAMANTE R$ 150 -->
+      <div class="card mb-3 cursor-pointer hover:border-neon transition-all" style="border-color:#39FF14;border-width:2px" onclick="selecionarPacote('Pacote Diamante', 150, this)" id="pct-diamante">
+        <div class="flex justify-between items-center">
+          <div>
+            <span class="font-bold text-lg text-neon">💎 PACOTE DIAMANTE</span>
+            <p class="text-muted text-xs mt-1">TODOS os mods — MELHOR VALOR</p>
+          </div>
+          <span class="font-bold text-2xl text-neon font-mono">R$ 150</span>
+        </div>
+        <ul class="text-xs text-muted mt-2 space-y-1">
+          <li>▸ Todos os mods + Skin Pack + Kit Tático</li>
+        </ul>
+      </div>
+
+      <p id="pacoteSelecionadoMsg" class="text-neon text-sm text-center font-bold mt-3 hidden font-mono">✅ SELECIONADO</p>
+    </div>
+
+    <!-- ═══ ETAPA 2: DADOS DO CLIENTE ═══ -->
+    <div id="etapaDados" class="card mb-4 hidden">
+      <h2 class="text-xl font-bold text-neon mb-4 font-mono text-center">👤 SEUS DADOS</h2>
+      <input type="text" id="nomeCliente" placeholder="Nome completo" class="w-full bg-dark border border-border rounded-sm px-4 py-2 mb-3 text-gray-200 focus:outline-none focus:border-neon placeholder-muted" />
+      <input type="email" id="emailCliente" placeholder="Seu melhor e-mail" class="w-full bg-dark border border-border rounded-sm px-4 py-2 mb-4 text-gray-200 focus:outline-none focus:border-neon placeholder-muted" />
+      <div class="bg-surface border border-border rounded-sm p-3 mb-4">
+        <p class="text-sm text-muted mb-1">📦 Pacote: <strong id="resumoPacote" class="text-gray-200"></strong></p>
+        <p class="text-sm text-muted">💰 Valor: <strong id="resumoValor" class="text-neon font-mono"></strong></p>
+      </div>
+      <button id="botaoPagar" class="btn-pix opacity-50 cursor-not-allowed" disabled onclick="gerarPix()">💳 GERAR PIX PARA PAGAMENTO</button>
+    </div>
+
+    <!-- ═══ ETAPA 3: PIX ═══ -->
+    <div id="etapaPix" class="card mb-4 hidden text-center">
+      <h2 class="text-xl font-bold text-neon mb-2 font-mono">💳 PAGUE COM PIX</h2>
+      <p class="text-muted text-sm mb-4">Escaneie o QR Code ou copie o código</p>
+      <div class="flex justify-center mb-4">
+        <div id="qrcodePix" class="bg-white p-3 rounded-sm inline-block"></div>
+      </div>
+      <p class="text-xl font-bold text-neon font-mono mb-4" id="pixValorDisplay">R$ 0,00</p>
+      <div class="mb-4">
+        <textarea id="pixCodigo" readonly class="w-full bg-dark border border-neon/30 rounded-sm p-3 text-xs text-gray-200 resize-none h-20 font-mono break-all"></textarea>
+        <button onclick="copiarPix()" class="mt-2 w-full bg-cyber/10 border border-cyber/30 text-cyber font-bold py-2 rounded-sm text-sm hover:bg-cyber/20 transition-all font-mono">
+          📋 COPIAR CÓDIGO PIX
+        </button>
+        <p id="pixCopiadoMsg" class="text-neon text-xs mt-1 hidden">✅ Código copiado!</p>
+      </div>
+      <button onclick="enviarComprovante()" class="w-full bg-green-500/15 border border-green-400/50 text-green-400 font-bold py-3 rounded-sm text-sm hover:bg-green-500/25 transition-all font-mono">
+        ✅ JÁ PAGUEI — ENVIAR COMPROVANTE
+      </button>
+    </div>
+
+    <!-- ═══ ETAPA 4: AGUARDANDO CONFIRMAÇÃO ═══ -->
+    <div id="etapaAguardando" class="card mb-4 hidden text-center">
+      <span class="text-6xl block mb-4">⏳</span>
+      <h2 class="text-2xl font-bold text-gold mb-3 font-mono">AGUARDANDO CONFIRMAÇÃO</h2>
+      <p class="text-muted text-sm mb-4">Seu comprovante foi enviado com sucesso!</p>
+
+      <div class="bg-surface border border-gold/40 rounded-sm p-4 mb-3 text-left">
+        <p class="text-gold font-bold text-sm mb-2 font-mono">🔔 PRÓXIMO PASSO:</p>
+        <p class="text-xs text-muted leading-relaxed">
+          O vendedor <strong class="text-gray-200">Rodrigo</strong> irá conferir seu pagamento. Assim que for confirmado, ele enviará o <strong class="text-gray-200">link de download com as instruções de instalação</strong> diretamente na conversa do WhatsApp.
+        </p>
+        <p class="text-xs text-muted mt-2">
+          ⚠️ A liberação é <strong class="text-gray-200">manual</strong> — fique de olho no WhatsApp nos próximos minutos!
+        </p>
+      </div>
+
+      <p class="text-xs text-muted">Dúvidas? Fale com: <strong class="text-cyber">Rodrigo</strong> no WhatsApp 📱</p>
+    </div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- 🔑 PAINEL DO RODRIGO (LIBERAÇÃO) -->
+    <!-- ══════════════════════════════════ -->
+    <div id="painelRodrigo" class="card mb-4 hidden" style="border-color:rgba(255,215,0,0.5);border-width:2px">
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <span>🔑</span>
+        <h2 class="text-lg font-bold text-gold font-mono text-center">PAINEL DE LIBERAÇÃO</h2>
+        <span>🔑</span>
+      </div>
+      <p class="text-xs text-muted text-center mb-4">Após conferir o PIX, clique no pacote abaixo para copiar o texto e cole no WhatsApp do cliente.</p>
+
+      <button onclick="copiarLiberacao('prata')" class="w-full mb-2 py-3 rounded-sm text-sm font-bold font-mono border transition-all hover:opacity-90" style="border-color:#C0C0C0;color:#C0C0C0;background:rgba(192,192,192,0.08)">
+        🥈 COPIAR LIBERAÇÃO — PRATA
+      </button>
+      <button onclick="copiarLiberacao('ouro')" class="w-full mb-2 py-3 rounded-sm text-sm font-bold font-mono border transition-all hover:opacity-90" style="border-color:#FFD700;color:#FFD700;background:rgba(255,215,0,0.08)">
+        🥇 COPIAR LIBERAÇÃO — OURO
+      </button>
+      <button onclick="copiarLiberacao('diamante')" class="w-full mb-2 py-3 rounded-sm text-sm font-bold font-mono border transition-all hover:opacity-90" style="border-color:#39FF14;color:#39FF14;background:rgba(57,255,20,0.08)">
+        💎 COPIAR LIBERAÇÃO — DIAMANTE
+      </button>
+
+      <p id="liberacaoCopiadaMsg" class="text-neon text-xs text-center mt-3 hidden font-mono">✅ Texto copiado! Agora cole no WhatsApp do cliente.</p>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script>
+    // ═══ CONFIGURAÇÕES ═══
+    var CHAVE_PIX = "28181439000187";
+    var NOME_PIX = "Rodrigo Paulino da Silva";
+    var CIDADE_PIX = "Ribeirao Preto";
+    var WHATSAPP_NUMERO = "5516981097916";
+    var LINK_DRIVE = "https://drive.google.com/drive/folders/1RSbvFbmX3ClinM5WLmAuaFpLVfPXAes7?usp=sharing";
+
+    var pacoteSelecionado = null;
+    var payloadPIX = "";
+    var valorTotal = 0;
+
+    // ═══ SELEÇÃO DO PACOTE ═══
+    function selecionarPacote(nome, preco, elemento) {
+      document.querySelectorAll('#etapaPacote .card').forEach(function(c) {
+        c.style.boxShadow = '';
+        c.style.transform = '';
+      });
+      var cor = preco === 150 ? 'rgba(57,255,20,0.5)' : preco === 100 ? 'rgba(255,215,0,0.5)' : 'rgba(192,192,192,0.5)';
+      elemento.style.boxShadow = '0 0 20px ' + cor;
+      elemento.style.transform = 'scale(1.02)';
+
+      pacoteSelecionado = { nome: nome, preco: preco };
+      valorTotal = preco;
+
+      document.getElementById('etapaDados').classList.remove('hidden');
+      document.getElementById('resumoPacote').innerText = nome;
+      document.getElementById('resumoValor').innerText = 'R$ ' + preco.toFixed(2).replace('.',',');
+      document.getElementById('pacoteSelecionadoMsg').classList.remove('hidden');
+      document.getElementById('etapaDados').scrollIntoView({ behavior: 'smooth' });
+      verificarCampos();
+    }
+
+    // ═══ VERIFICA CAMPOS ═══
+    document.getElementById('nomeCliente').addEventListener('input', verificarCampos);
+    document.getElementById('emailCliente').addEventListener('input', verificarCampos);
+
+    function verificarCampos() {
+      var nome = document.getElementById('nomeCliente').value.trim();
+      var email = document.getElementById('emailCliente').value.trim();
+      var btn = document.getElementById('botaoPagar');
+      btn.disabled = !(pacoteSelecionado && nome && email);
+      btn.classList.toggle('opacity-50', btn.disabled);
+      btn.classList.toggle('cursor-not-allowed', btn.disabled);
+    }
+
+    // ═══ CRC16 PIX ═══
+    function crc16(str) {
+      var crc = 0xFFFF;
+      for (var i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (var j = 0; j < 8; j++) { crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) : (crc << 1); }
+      }
+      return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function gerarPayload(valor) {
+      var v = valor.toFixed(2);
+      var p = "000201";
+      var gui = "0014br.gov.bcb.pix";
+      var ch = "01" + CHAVE_PIX.length.toString().padStart(2,'0') + CHAVE_PIX;
+      var mi = gui + ch;
+      p += "26" + mi.length.toString().padStart(2,'0') + mi;
+      p += "520400005303986";
+      if (valor > 0) { var vc = "54" + v.length.toString().padStart(2,'0') + v; p += vc; }
+      p += "5802BR";
+      var nm = NOME_PIX.substring(0, 25);
+      p += "59" + nm.length.toString().padStart(2,'0') + nm;
+      var cd = CIDADE_PIX.substring(0, 15);
+      p += "60" + cd.length.toString().padStart(2,'0') + cd;
+      var ref = "***";
+      var ad = "05" + ref.length.toString().padStart(2,'0') + ref;
+      p += "62" + ad.length.toString().padStart(2,'0') + ad;
+      p += "6304";
+      p += crc16(p);
+      return p;
+    }
+
+    // ═══ GERAR PIX ═══
+    function gerarPix() {
+      payloadPIX = gerarPayload(valorTotal);
+      document.getElementById('pixValorDisplay').innerText = 'R$ ' + valorTotal.toFixed(2).replace('.',',');
+      document.getElementById('pixCodigo').value = payloadPIX;
+      document.getElementById('qrcodePix').innerHTML = '';
+      new QRCode(document.getElementById('qrcodePix'), {
+        text: payloadPIX,
+        width: 200,
+        height: 200,
+        colorDark: "#080A0F",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      document.getElementById('etapaPix').classList.remove('hidden');
+      document.getElementById('etapaPix').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ═══ COPIAR PIX ═══
+    function copiarPix() {
+      var codigo = document.getElementById('pixCodigo').value;
+      navigator.clipboard.writeText(codigo).then(function() {
+        mostrarMsgCopiado('pixCopiadoMsg');
+      }).catch(function() {
+        document.getElementById('pixCodigo').select();
+        document.execCommand('copy');
+        mostrarMsgCopiado('pixCopiadoMsg');
+      });
+    }
+
+    function mostrarMsgCopiado(id) {
+      var msg = document.getElementById(id);
+      msg.classList.remove('hidden');
+      setTimeout(function() { msg.classList.add('hidden'); }, 3000);
+    }
+
+    // ═══ ENVIAR COMPROVANTE → WHATSAPP ═══
+    function enviarComprovante() {
+      var nome = document.getElementById('nomeCliente').value.trim();
+      var email = document.getElementById('emailCliente').value.trim();
+      var agora = new Date();
+      var data = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+
+      var msgWhats = [
+        '✅ *COMPROVANTE DE PAGAMENTO — VCORE GAMES*',
+        '',
+        '👤 *Nome:* ' + nome,
+        '📧 *E-mail:* ' + email,
+        '📦 *Pacote:* ' + pacoteSelecionado.nome,
+        '💰 *Valor:* R$ ' + valorTotal.toFixed(2).replace('.',','),
+        '📅 *Data/Hora:* ' + data,
+        '',
+        '📌 *QR Code PIX utilizado:*',
+        '',
+        payloadPIX,
+        '',
+        '━━━━━━━━━━━━━━━━━━',
+        '🔔 *AÇÃO NECESSÁRIA:* Conferir pagamento e enviar link de liberação.',
+        '━━━━━━━━━━━━━━━━━━'
+      ].join('\n');
+
+      window.open('https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msgWhats), '_blank');
+
+      // Esconde PIX e mostra tela de aguardando
+      document.getElementById('etapaPix').classList.add('hidden');
+      document.getElementById('etapaAguardando').classList.remove('hidden');
+      document.getElementById('etapaAguardando').scrollIntoView({ behavior: 'smooth' });
+
+      // Mostra painel de liberação para o Rodrigo
+      document.getElementById('painelRodrigo').classList.remove('hidden');
+    }
+
+    // ═══ TEXTO DE LIBERAÇÃO POR PACOTE (CORRIGIDO) ═══
+    function getTextoLiberacao(tipo) {
+      var icone = tipo === 'prata' ? '🥈' : tipo === 'ouro' ? '🥇' : '💎';
+      var nomePacote = tipo === 'prata' ? 'PACOTE PRATA' : tipo === 'ouro' ? 'PACOTE OURO' : 'PACOTE DIAMANTE';
+      var corEmoji = tipo === 'prata' ? '🥈' : tipo === 'ouro' ? '🥇' : '💎';
+
+      // Lista de arquivos de cada pacote (sem quantidade)
+      var arquivos = {
+        prata: [
+          '▸ Coletes — Mod de Aparência',
+          '▸ Armas e Miras — Precisão Real',
+          '▸ Camisa e Calça — Visual Tático',
+          '▸ Camuflagem — Skins Completas',
+          '▸ Capacetes e Proteções — Visual Elite'
+        ],
+        ouro: [
+          '▸ Coletes — Mod de Aparência',
+          '▸ Armas e Miras — Precisão Real',
+          '▸ Camisa e Calça — Visual Tático',
+          '▸ Camuflagem — Skins Completas',
+          '▸ Fest Feminino — Operadora Estilosa',
+          '▸ Capacetes e Proteções — Visual Elite',
+          '▸ Veículos Modificados — Performance e Visual'
+        ],
+        diamante: [
+          '▸ Coletes — Mod de Aparência',
+          '▸ Armas e Miras — Precisão Real',
+          '▸ Camisa e Calça — Visual Tático',
+          '▸ Camuflagem — Skins Completas',
+          '▸ Fest Feminino — Operadora Estilosa',
+          '▸ Capacetes e Proteções — Visual Elite',
+          '▸ Veículos Modificados — Performance e Visual',
+          '▸ Skin Pack Completo — Visual Total',
+          '▸ Coletes, Camisa e Calças — Kit Tático'
+        ]
+      };
+
+      return [
+        '🎉 *PAGAMENTO CONFIRMADO — VCORE GAMES*',
+        '',
+        icone + ' *' + nomePacote + '* liberado!',
+        '',
+        '━━━━━━━━━━━━━━━━━━',
+        '🔗 *LINK DE DOWNLOAD:*',
+        LINK_DRIVE,
+        '━━━━━━━━━━━━━━━━━━',
+        '',
+        '📁 *ARQUIVOS DO SEU PACOTE:*',
+        arquivos[tipo].join('\n'),
+        '',
+        '✅ *PRONTO PARA JOGAR — SEM INSTALAR NADA!*',
+        'Os arquivos já estão prontos, é só baixar e jogar na pasta do jogo.',
+        '',
+        '📥 *COMO INSTALAR:*',
+        '',
+        '1️⃣ *FAÇA BACKUP* dos arquivos originais da pasta do jogo (guarde em outro local)',
+        '2️⃣ Acesse o link do Google Drive acima e baixe os arquivos',
+        '3️⃣ Abra o explorador de arquivos e navegue até a *pasta raiz do jogo* — é onde fica o *GRB.exe*',
+        '',
+        '📁 *Onde fica a pasta do jogo:*',
+        '▸ *Ubisoft Connect:*',
+        '   C:\\\\Program Files (x86)\\\\Ubisoft\\\\Ubisoft Game Launcher\\\\games\\\\Ghost Recon Breakpoint',
+        '▸ *Steam:*',
+        '   C:\\\\Program Files (x86)\\\\Steam\\\\steamapps\\\\common\\\\Ghost Recon Breakpoint',
+        '▸ O caminho pode variar. Procure pelo arquivo *GRB.exe* para localizar.',
+        '',
+        '4️⃣ Jogue os arquivos baixados *diretamente para dentro dessa pasta*',
+        '5️⃣ Se o Windows perguntar se deseja substituir, clique em *Sim para todos*',
+        '6️⃣ Abra o jogo normalmente — os mods já estarão ativos! 🎮',
+        '',
+        '⚠️ *Atenção:* Não renomeie os arquivos.',
+        '💡 *Dica:* O backup permite voltar ao jogo original a qualquer momento.',
+        '',
+        '━━━━━━━━━━━━━━━━━━',
+        '🎮 *PRONTO! Bons jogos!*',
+        'Qualquer dúvida, é só chamar!',
+        '',
+        'Obrigado pela preferência! ' + corEmoji,
+        '— Rodrigo / VCORE GAMES'
+      ].join('\n');
+    }
+
+    // ═══ COPIAR LIBERAÇÃO ═══
+    function copiarLiberacao(tipo) {
+      var texto = getTextoLiberacao(tipo);
+      navigator.clipboard.writeText(texto).then(function() {
+        mostrarMsgCopiado('liberacaoCopiadaMsg');
+      }).catch(function() {
+        var ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        mostrarMsgCopiado('liberacaoCopiadaMsg');
+      });
+    }
+  </script>
+</body>
+</html>
